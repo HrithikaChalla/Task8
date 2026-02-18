@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number to Words</title>
+
+    <script>
+        function convert() {
+
+            var n = document.getElementById("num").value;
+            if (n == "") {
+                alert("Enter a number");
+                return;
+            }
+
+            if (n < 0 || n > 999) {
+                alert("Enter number between 0 and 999");
+                return;
+            }
+
+            var ones = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"];
+            var teens = ["Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+            var tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+
+            var num = parseInt(n);
+            var word = "";
+
+            if (num < 10) {
+                word = ones[num];
+            }
+            else if (num < 20) {
+                word = teens[num - 10];
+            }
+            else if (num < 100) {
+                word = tens[Math.floor(num/10)];
+                if (num % 10 != 0) {
+                    word = word + " " + ones[num % 10];
+                }
+            }
+            else {
+                word = ones[Math.floor(num/100)] + " Hundred";
+                var r = num % 100;
+
+                if (r > 0) {
+                    if (r < 10) {
+                        word = word + " " + ones[r];
+                    }
+                    else if (r < 20) {
+                        word = word + " " + teens[r - 10];
+                    }
+                    else {
+                        word = word + " " + tens[Math.floor(r/10)];
+                        if (r % 10 != 0) {
+                            word = word + " " + ones[r % 10];
+                        }
+                    }
+                }
+            }
+
+            document.getElementById("result").innerHTML = word;
+        }
+
+        function checkInput() {
+            var input = document.getElementById("num");
+            input.value = input.value.replace(/[^0-9]/g, "");
+            if (input.value.length > 3) {
+                input.value = input.value.substring(0,3);
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Number to Words (0-999)</h2>
+
+    <input type="text" id="num" onkeyup="checkInput()" placeholder="Enter number">
+    <button onclick="convert()">Convert</button>
+
+    <p id="result"></p>
+
+</body>
+</html>
